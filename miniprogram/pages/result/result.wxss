@@ -1,0 +1,144 @@
+/* pages/result/result.wxss */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.count {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.time {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.image-area {
+  width: 100%;
+  height: 400rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.original-image {
+  width: 100%;
+  height: 100%;
+}
+
+.result-section,
+.stats-section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.card-item {
+  width: 100rpx;
+  height: 140rpx;
+  background: #fff;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.card-item.red {
+  color: #e53935;
+}
+
+.card-item.black {
+  color: #212121;
+}
+
+.card-index {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  font-size: 16rpx;
+  color: #999;
+}
+
+.card-symbol {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.card-name {
+  font-size: 20rpx;
+  margin-bottom: 4rpx;
+}
+
+.card-confidence {
+  font-size: 18rpx;
+  color: #999;
+}
+
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.stat-item {
+  width: 25%;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.stat-name {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.stat-count {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #4A90E2;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+.btn-action {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+}

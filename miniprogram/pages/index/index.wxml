@@ -1,0 +1,49 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">扑克牌识别</text>
+    <text class="subtitle">拍照或上传图片，自动识别52张扑克牌</text>
+  </view>
+
+  <!-- 图片预览区域 -->
+  <view class="preview-area" wx:if="{{imagePath}}">
+    <image class="preview-image" src="{{imagePath}}" mode="aspectFit" />
+  </view>
+
+  <!-- 占位图 -->
+  <view class="placeholder" wx:else>
+    <text class="placeholder-icon">📷</text>
+    <text class="placeholder-text">请先上传或拍摄扑克牌图片</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="btn-action" bindtap="chooseImage" type="default">
+      从相册选择
+    </button>
+    <button class="btn-action" bindtap="takePhoto" type="primary">
+      拍照识别
+    </button>
+  </view>
+
+  <!-- 识别按钮 -->
+  <view class="recognize-area" wx:if="{{imagePath && !recognizing}}">
+    <button class="btn-recognize" bindtap="recognize" type="primary">
+      开始识别
+    </button>
+  </view>
+
+  <!-- 识别中 -->
+  <view class="loading-area" wx:if="{{recognizing}}">
+    <view class="loading-text">识别中，请稍候...</view>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="tips">
+    <text class="tips-title">使用说明：</text>
+    <text class="tips-item">• 确保扑克牌完整显示在画面中</text>
+    <text class="tips-item">• 光线充足，避免阴影遮挡</text>
+    <text class="tips-item">• 扑克牌尽量平铺，不要重叠太多</text>
+  </view>
+</view>

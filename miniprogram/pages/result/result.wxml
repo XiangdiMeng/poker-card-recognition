@@ -1,0 +1,52 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 结果头部 -->
+  <view class="header">
+    <text class="count">识别到 {{cards.length}} 张扑克牌</text>
+    <text class="time">耗时 {{processTime}}秒</text>
+  </view>
+
+  <!-- 原始图片 -->
+  <view class="image-area">
+    <image class="original-image" src="{{imagePath}}" mode="aspectFit" />
+  </view>
+
+  <!-- 识别结果列表 -->
+  <view class="result-section">
+    <view class="section-title">识别结果（从左到右）</view>
+
+    <view class="cards-grid">
+      <view
+        class="card-item {{card.suit === 'h' || card.suit === 'd' ? 'red' : 'black'}}"
+        wx:for="{{cards}}"
+        wx:key="index"
+      >
+        <text class="card-index">{{item.index}}</text>
+        <text class="card-symbol">{{item.symbol}}</text>
+        <text class="card-name">{{item.name}}</text>
+        <text class="card-confidence">{{item.confidence}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-section">
+    <view class="section-title">统计</view>
+    <view class="stats-grid">
+      <view class="stat-item" wx:for="{{stats}}" wx:key="name">
+        <text class="stat-name">{{item.name}}</text>
+        <text class="stat-count">{{item.count}}张</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="btn-action" bindtap="copyResult" type="default">
+      复制结果
+    </button>
+    <button class="btn-action" bindtap="goBack" type="primary">
+      继续识别
+    </button>
+  </view>
+</view>
