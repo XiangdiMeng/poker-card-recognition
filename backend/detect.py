@@ -11,6 +11,7 @@ import numpy as np
 from ultralytics import YOLO
 
 from config import SUIT_MAP, RANK_MAP, CONFIDENCE_THRESHOLD
+from utils import sort_cards_left_to_right, draw_cards  # noqa: F401 (re-exported)
 
 
 class CardDetector:
@@ -134,7 +135,7 @@ class CardDetector:
         # 标准化点数
         if rank.upper() == 'ACE':
             rank = 'A'
-        elif rank.upper() in ['JACK', 'JACK']:
+        elif rank.upper() == 'JACK':
             rank = 'J'
         elif rank.upper() == 'QUEEN':
             rank = 'Q'
@@ -169,68 +170,3 @@ class CardDetector:
         if image is None:
             raise ValueError(f"无法读取图片: {image_path}")
         return self.detect(image)
-
-
-def sort_cards_left_to_right(cards: List[Dict]) -> List[Dict]:
-    """
-    按从左到右的顺序排序扑克牌
-
-    Args:
-        cards: 检测到的扑克牌列表
-
-    Returns:
-        排序后的扑克牌列表
-    """
-    # 首先按x坐标分组（处理多行情况）
-    # 简单策略：直接按中心点x坐标排序
-    # 复杂策略：先分行，再每行按x排序
-
-    # 使用简单策略：按x坐标排序
-    sorted_cards = sorted(cards, key=lambda c: (c['center'][1], c['center'][0]))
-
-    return sorted_cards
-
-
-def draw_cards(image: np.ndarray, cards: List[Dict]) -> np.ndarray:
-    """
-    在图像上绘制检测到的扑克牌
-
-    Args:
-        image: 原始图像
-        cards: 检测结果列表
-
-    Returns:
-        绘制后的图像
-    """
-    img_copy = image.copy()
-
-    for i, card in enumerate(cards):
-        x1, y1, x2, y2 = [int(v) for v in card['bbox']]
-
-        # 绘制边界框
-        color = (0, 255, 0)  # 绿色
-        cv2.rectangle(img_copy, (x1, y1), (x2, y2), color, 2)
-
-        # 绘制标签
-        label = f"{i+1}. {card['symbol']} ({card['confidence']:.2f})"
-        (label_w, label_h), _ = cv2.getTextSize(
-            label, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2
-        )
-
-        # 标签背景
-        cv2.rectangle(
-            img_copy,
-            (x1, y1 - label_h - 10),
-            (x1 + label_w, y1),
-            color, -1
-        )
-
-        # 标签文字
-        cv2.putText(
-            img_copy, label,
-            (x1, y1 - 5),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.6, (0, 0, 0), 2
-        )
-
-    return img_copy

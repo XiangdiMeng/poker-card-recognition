@@ -1,26 +1,29 @@
-# 扑克牌识别微信小程序
+# 扑克牌识别微信小程序 / Poker Card Recognition WeChat Mini Program
+
+> **English summary:** This project is a **poker card recognition system** that uses **YOLOv8** (a real-time object detection model) to identify all 52 playing cards laid on a table, ordered left-to-right. It consists of a **Python FastAPI backend** (runs inference with a YOLO model) and a **WeChat Mini Program frontend** (lets users take a photo or upload an image and displays the detected cards).
 
 基于 YOLOv8 的扑克牌智能识别系统，可识别52张扑克牌在桌面上的排列，按从左到右顺序输出。
 
-## 项目结构
+## 项目结构 / Project Structure
 
 ```
 poker-card-recognition/
-├── backend/                 # Python 后端服务
-│   ├── model/              # YOLO 模型文件
-│   ├── api.py              # FastAPI 接口
-│   ├── detect.py           # 识别核心逻辑
-│   ├── config.py           # 配置文件
-│   └── utils.py            # 工具函数（排序等）
-├── miniprogram/            # 微信小程序
-│   ├── pages/              # 页面
-│   │   ├── index/          # 首页（上传图片）
-│   │   └── result/         # 结果展示页
-│   ├── images/             # 静态图片资源
-│   └── utils/              # API 调用封装
-├── dataset/                # 训练数据集（可选）
-├── docs/                   # 文档
-├── requirements.txt        # Python 依赖
+├── backend/                 # Python 后端服务 / Python backend service
+│   ├── model/              # YOLO 模型文件 / YOLO model weights (.pt)
+│   ├── api.py              # FastAPI 接口 / REST API endpoints
+│   ├── detect.py           # 识别核心逻辑 / Core detection logic (YOLO inference)
+│   ├── config.py           # 配置文件 / Configuration (model path, thresholds, mappings)
+│   ├── utils.py            # 工具函数（排序、绘图）/ Utility functions (sorting, drawing)
+│   ├── train.py            # 模型训练脚本 / Model training script
+│   └── test_detect.py      # 环境检查脚本 / Environment check script
+├── miniprogram/            # 微信小程序 / WeChat Mini Program frontend
+│   ├── pages/              # 页面 / Pages
+│   │   ├── index/          # 首页（上传图片）/ Home page (upload/capture image)
+│   │   └── result/         # 结果展示页 / Results display page
+│   └── app.js              # 小程序入口 / Mini Program entry point
+├── docs/                   # 文档 / Documentation
+│   └── train_poker_model_colab.ipynb  # Google Colab 训练笔记本
+├── requirements.txt        # Python 依赖 / Python dependencies
 └── README.md
 ```
 
