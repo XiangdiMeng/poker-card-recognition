@@ -23,7 +23,7 @@ def _ensure_cv2():
 
         # Stub out the problematic cv2.typing module so bootstrap succeeds
         sys.modules["cv2.typing"] = MagicMock()
-        import cv2  # noqa: F401  – retry
+        import cv2  # noqa: F401  -- retry
 
 
 _ensure_cv2()
