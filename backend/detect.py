@@ -107,6 +107,9 @@ class CardDetector:
         Returns:
             {'rank': str, 'suit': str, 'name': str, 'symbol': str}
         """
+        if not class_name:
+            return None
+
         # 格式1: "10c", "Ah", "Ks"
         if len(class_name) <= 4 and class_name[-1].lower() in 'schd':
             rank = class_name[:-1]
